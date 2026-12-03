@@ -1,0 +1,186 @@
+---
+title: "Problem Set 5"
+author: "Sabrina Zhang"
+date: today
+format: html
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+source("ps5_script_Zhang.R")
+```
+
+#### Part 2: Penalized Regression: Forecasting Unemployment with 121 Predictors
+
+##### 2.1b FRQ
+
+```{r}
+c(train_mean, val_mean)
+```
+
+The training sample mean is 0.002 and the validation sample mean is -0.005. This tells us that the level of unemployment rate in the training sample was positive and the validation set saw a decrease in unemployment rate changes. The means are very close to zero and this difference may be negligible.
+
+##### 2.2 FRQ
+
+```{r}
+c(lasso = lam_lasso, ridge = lam_ridge)
+```
+
+Lasso chose lambda = 0.0126 and Ridge chose lambda = 0.286
+
+When lambda is small, the RMSE starts out very high for the ridge regression and decreases on a minimum, before rising again as lambda increases. On the lasso regression, when lambda increases, the RMSE decreases until it hits a minimum and then plateaus at a point where the RMSE is higher when lambda is close to 0 compared to when lambda = 1000. In ridge regression, when lambda increases, the RMSE error does not go above the RMSE when lambda is close to 0.
+
+High lambdas for both methods will force the coefficients all to 0 effective achieving nothing about the data.
+
+##### 
+
+##### 2.3 FRQ
+
+```{r}
+kept
+```
+
+The lasso kept 19 regressor variables.
+
+1\. USTPU trade transport utilities labor market
+
+2\. NDMANEMP non durable goods
+
+3. IPMAT Output and income IP Materials 4. HOUSTW Housing Starts, West
+
+5\. CUSR0000SAS Prices: CPI Services
+
+Within the top 5 variables, the percentage changes are negative which tracks with what category it is measuring. 4 of them account for production consumption of some material, building, or transportation labor market. The only one that is positive is CUSR0000SAS which represents the CPI of services. If we are seeing weaker consumption, then the cost of services rising is a reasonable effect.
+
+##### 2.4a FRQ
+
+```{r}
+unrate_table
+```
+
+In this horse race we get 360 forecasts produced. The Lasso model performs the best in the RMSE and MAE compared to AR(1) and Ridge.
+
+##### 2.4a Testing Diebold-Mariano
+
+```{r}
+forecast::dm.test(e_ar, e_lasso, h = 1, power = 2)
+```
+
+The DM test concludes that the lasso model is better than the AR(1) model at a statistically significant level.
+
+##### 2.4
+
+```{r}
+lasso_graph
+```
+
+The number of coefficients that lasso uses in the model is not consistent over time. In forecast origin 1998 the number of coefficients reached its highest followed by a decrease and a few spikes in 2009. This points to the fact that lasso may prefer to use more coefficient variables when there are large shocks.
+
+##### 2.5 Sparse vs Dense: Housing starts
+
+```{r}
+c(penalized_race("UNRATE"), penalized_race("HOUST"))  
+```
+
+Housing starts measures the number of new private houses that are being built. Ridge regression in this case can be poor because we have variables like transportation employment that may not be a significant contributor to the number of houses being built. Measuring unemployment with ridge regression may do slightly better as it is an overall economic measure rather than a single sector. Tying this back to dense problems, ridge regression tries to fit every variable into the model for housing. Lasso only captures the necessary ones per period and adjusts them. AR(1) looks at the last period of housing starts to predict the next period's value. If one period is very poor, it may be a while before a decent turnaround.
+
+#### Part 3: Trees, Forests, and Boosting: Peak Electricity Demand
+
+```{r}
+temp_peak
+```
+
+##### 3.1b FRQ: 
+
+Plotting temperature on peak electricity use, we see higher density when temperature is colder but clusters around the lower end of peak electricity use. When temperature is hotter, there is generally higher energy demand. This pattern is representative of higher overall energy demand when temperature is hotter and lower but more frequent energy demand when temperature is colder.
+
+##### 3.2 Tune Boosting on Validation Sample
+
+```{r}
+xgb_grid
+```
+
+```{r}
+best
+```
+
+##### 3.2 FRQ: 
+
+The tuning parameter tries out 12 different combinations of depth and eta. The chosen parameters was at depth = 2, eta = 0.3 and 100 rounds of tree corrections. Deeper trees generally perform worse than shallower trees.
+
+##### 3.3 The Horse Race
+
+```{r}
+elec_accuracy_table
+```
+
+##### 3.3 FRQ: 
+
+The table shows that the results are similar to what we found in terms of accuracy. In this model however, boosting did better than quadratic and random forest.
+
+##### 3.3b FRQ
+
+```{r}
+elec_max
+```
+
+Quadratic tends to do better followed by boosting then random forest. If we are trying to forecast demand of electricity, the point forecast is optimal either on or above the actual demand of electricity. Random forests are good at extrapolating what is already present but it falls short on future data where it may be different from the training set. Boosting, like random forest, fails to capture future trends by sequentially using the data from the last tree and subsetting that to decrease the error. Quadratic here works well because it captures the overall trend of the demand as well as predicting parameters in the case that it goes beyond the training set.
+
+#### 3.4 Feature Engineering: Yesterday's Temperature
+
+```{r}
+elec_accuracy(elec_fc2)
+```
+
+Quadratic lagged on temperature still does better than the boosting model. While the boosting model works with the previous tree to learn from the errors, it fails to capture the overall additional effect for demand of energy. In this example, model fit is important rather than model complexity. Trends that vary on a day to day may benefit from a more flexible model. More complex models may be generalized but they are generally more rigid and may produce larger errors.
+
+#### Part 4: Forecasting Recessions at short and long horizon
+
+#### 4.3 Brier Scores and AUC
+
+```{r}
+score_fc_3
+```
+
+```{r}
+score_fc_12
+```
+
+**4.3a.**
+
+If we are referencing the AUC curve, then we generally want our values to be closer to 1. As for the 3 month forecast, the logit unemployment model is better with a Brier score of 0.0819. For the 12 month forecast, the logit term model performs better with a Brier score of 0.843.
+
+Unemployment is typically a fluctuation within people, the trends have a shorter turnaround time where two recessions of persistent decline in GDP signals a recession. A 3 month lag for unemployment stats is a reasonable short term indicator of downturns.
+
+The 10 year treasury bond is representative of a longer economic indicator. Generally the first signs of stress within the economy can be signaled by the overall growth pattern of the treasury bonds. Financing and planning ahead generally falls on the company's short health, eventually trickling down to household effects such as unemployment.
+
+##### 4.3b FRQ
+
+Random forest generally performs worse than the logit models. Random forests depends on a persistent and large sample of data sets to perform classification, in this case recession or not. In this sample set, we are given only 6 occurrences of an actual recession to classify. Logit models perform better as they apply, calculate the probability given the data at event, and are able to classify recession given an information set instead of having to train and learn from the data independently.
+
+##### 4.4 A closer look at the short horizon
+
+```{r}
+recession_plot
+```
+
+FRQ: The probability of a recession increases when we are already in a recession. A policy maker can see the increase in probability and take the first step of reducing panic or take preventative measures to ensure it doesn't completely spiral. The probability rising is a time period that is captured going into a recession. This can signal more defensive positioning from the Feds or for consumers to stock up.
+
+##### 4.4b ROC curve
+
+```{r}
+rec_fc
+```
+
+ For the 3 months horizon forecast of recession probability, the group that is calibrated at (0.4,1\] has overforcasted by almost 20% probability. The group that underforecasted was 90.2, 0.4\] where it under predicted by 16.9% probability of having a recession. The forecasts are not well calibrated as a group however some interval between 0.1 and 0.4  may help.
+
+##### 4.4c
+
+The true positive rate tells us that of all the recessions that did occur, we correctly identified 49% of the occurrences. The false positive rate tells us that among all the times that a recession did not occur, we falsely identified 5.82% of the occurrences as a recession.
+
+If a missed recession is more costly, then we should lower the threshold by 25%. This lowers the threshold at which we say a recession will occur and capture more True indicators and lower the false negative rates, while accepting higher false positive rates.
+
+\

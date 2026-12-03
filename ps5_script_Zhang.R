@@ -33,9 +33,11 @@ train_mean
 val_mean = mean(y_val)
 val_mean
 
-# FRQ: The training sample mean is 0.002 and the validation sample mean is -0.005. This tells us that
-# the level of unemployment rate in the training sample was positive and the validation set saw a decrease
-# in unemployment rate changes. The means are very close to zero and this difference may be negligible. 
+# FRQ
+# The training sample mean is 0.002 and the validation sample mean is -0.005. 
+# This tells us that the level of unemployment rate in the training sample was positive 
+# and the validation set saw a decrease in unemployment rate changes. The means are very 
+# close to zero and this difference may be negligible.
 
 # 2.2 Choose Lambda on a Validation Sample
 grid = 10^seq(2, -3, length.out = 60)
@@ -59,17 +61,16 @@ lam_ridge = grid[which.min(validation$rmse[validation$method == "Ridge"])]
 c(lasso = lam_lasso, ridge = lam_ridge)
 
 
-# FRQ: Which value of lambda is chosen for each method? 
-# Using the plot produced by the code above, explain what happens to the validation RMSE when lambda is 
-# very large and when it is very small. Why does each end of the plot forecast poorly?
-
+# FRQ: 
 # Lasso chose lambda = 0.0126 and Ridge chose lambda = 0.286
-
-# When lambda is small, the RMSE starts out very high for the ridge regression and decreases on a minimum, 
-# before rising again as lambda increases. On the lasso regression, when lambda increases, the RMSE decreases
-# until it hits a minimum and then plaatues at a point where the RMSE is higher when lambda is close to 0 compared
-# to when lambda = 1000. In ridge regression, when lambda increases, the RMSE error does not go above the RMSE when 
-# lambda is close to 0. 
+# 
+# When lambda is small, the RMSE starts out very high for the ridge regression and decreases
+# on a minimum, before rising again as lambda increases. On the lasso regression, when lambda
+# increases, the RMSE decreases until it hits a minimum and then plateaus at a point where the RMSE is
+# higher when lambda is close to 0 compared to when lambda = 1000. In ridge regression, when lambda increases,
+# the RMSE error does not go above the RMSE when lambda is close to 0.
+# 
+# High lambdas for both methods will force the coefficients all to 0 effective achieving nothing about the data.
 
 # 2.3 Which variables does lasso select?
 first = fm_u$date < as.Date("1989-12-01")
@@ -82,16 +83,22 @@ kept = tibble(series = rownames(b), beta = b[, 1]) |>
 kept
 nrow(kept)
 
-# FRQ: The lasso kept 19 regressor variables. 
-# 1. USTPU trade transport utitlies labor market 
+# FRQ: 
+# The lasso kept 19 regressor variables.
+# 
+# 1. USTPU trade transport utilities labor market
+# 
 # 2. NDMANEMP non durable goods
-# 3. IPMAT Output and income IP Materials
-# 4. HOUSTW Housing Starts, West
-# 5. CUSR0000SAS Prices: CPI Services 
-# Within the top 5 variables, the percentage changes are negative which tracks with what categoryu it 
-# is measuring. 4 of them account for production consumption of some material, building, or transportation 
-# labor market. The only one that is positive is CUSR0000SAS which represents the CPI of services. If
-# we are seeing weaker consumption, then cost of services rising is a reasonable effect. 
+# 
+# IPMAT Output and income IP Materials 4. HOUSTW Housing Starts, West
+# 
+# 5. CUSR0000SAS Prices: CPI Services
+# 
+# Within the top 5 variables, the percentage changes are negative which tracks with what
+# category it is measuring. 4 of them account for production consumption of some material, 
+# building, or transportation labor market. The only one that is positive is CUSR0000SAS which 
+# represents the CPI of services. If we are seeing weaker consumption, then the cost of services 
+# rising is a reasonable effect.
 
 # 2.4 The Horse Race 
 origins = which(fm_u$date >= as.Date("1989-12-01"))
@@ -119,27 +126,26 @@ unrate_results
 (2019 - 1989) * 12
 unrate_table = unrate_results |> knitr::kable(digits = 4)
 unrate_table
-# In this horse race we get 360 forecasts produced. The Lasso model performs the 
-# best in the RMSE and MAE compared to AR(1) and Ridge. 
+# In this horse race we get 360 forecasts produced. 
+# The Lasso model performs the best in the RMSE and MAE compared to AR(1) and Ridge.
 
 # 2.4a  Testing Diabold Marino 
 forecast::dm.test(e_ar, e_lasso, h = 1, power = 2)
-# The DM test concludes that the lasso model is better than the AR(1) model at a 
-# statistically significant level. 
+# The DM test concludes that the lasso model is better than the AR(1) model at a statistically significant level.
 
 # 2.4c 
-tibble( date = fm_u$date[origins], n_kept = n_kept) |>
+lasso_graph = tibble( date = fm_u$date[origins], n_kept = n_kept) |>
   ggplot(aes(x = date, y = n_kept)) +
   geom_line() +
   labs(title = "Number of Predictors Retained by Lasso",
     x = "Forecast Origin",
     y = "Number of Nonzero Coefficients") + theme_minimal()
-
+lasso_graph
 # 2.4c. 
-# The number of coefficents that lasso uses in the model is not consistent over time. In forecast origin
-# 1998 the number of coefficents reached its highest followed by a decrease adn a few spikes in 2009. 
-# This points to the fact that lasso may perfer to use more coefficent variables when there are large shocks. 
-
+# The number of coefficients that lasso uses in the model is not consistent overtime. 
+# In forecast origin 1998 the number of coefficients reached its highest followed by a decrease and a 
+# few spikes in 2009. This points to the fact that lasso may prefer to use more coefficient variables 
+# when there are large shocks.
 
 # 2.5 Sparse vs Dense: housing Starts 
 penalized_race <- function(target) {
@@ -174,14 +180,16 @@ penalized_race <- function(target) {
 penalized_race("UNRATE")    # should match your results in 2.4
 penalized_race("HOUST")
 
+# FRQ:
+# Housing starts measures the number of new private houses that are being built. 
+# Ridge regression in this case can be poor because we have variables like transportation 
+# employment that may not be a significant contributor to the number of houses being built.
+# Measuring unemployment with ridge regression may do slightly better as it is an overall economic
+# measure rather than a single sector. Tying this back to dense problems, ridge regression tries 
+# to fit every variable into the model for housing. Lasso only captures the necessary ones per 
+# period and adjusts them. AR(1) looks at the last period of housing starts to predict the next 
+# period’s value. If one period is very poor, it may be a while before a decent turnaround.
 
-# Housing starts measures the number of new private housings that are being built. Ridge regression 
-# in this case can be poor because we have variables like transportation employment that may not be a
-# significant contributor to the number of houses being built. Measuring unemployment with ridge regression
-# may do slgihtly better as it is a overall economic measure rather than a single sector. Tying this back 
-# to dense problems, ridge regression tries to fit every varaible into the model for housing. Lasso only captures 
-# the nessesary ones per period and adjust. AR(1) looks at the last period of housing starts to predict the next 
-# period's value. If one period is very poor, it may eb a while before a decent turnaround. 
 
 # Part 3: Trees, Forests, and Boosting: Peak Electricity Demand 
 elec = vic_elec |> 
@@ -197,13 +205,11 @@ elec = vic_elec |>
 
 temp_peak = ggplot(elec, aes(x = Temp, y = Peak)) + geom_point()
 
-# 3.1b FRQ: 
-# Plotting temperature on peak electricity use, we see higher density 
-# when temperture is is colder but clusters aorudn the lower end of 
-# peak electricity use. When temperature is hotter, there is generally 
-# higher energy demand. This pattern is representative of higher overall 
-# energy demand when temperature is hotter and lower but more frequent energy 
-# demand when temperatrue is colder.
+# 3.1b FRQ:
+# Plotting temperature on peak electricity use, we see higher density when temperature is colder
+# but clusters around the lower end of peak electricity use. When temperature is hotter, there is 
+# generally higher energy demand. This pattern is representative of higher overall energy demand when 
+# temperature is hotter and lower but more frequent energy demand when temperature is colder.
 
 # 3.2 Tune Boosting on Validation Sample 
 features <- c("Day", "Holiday", "Temp", "Lag1", "Lag7")
@@ -227,9 +233,10 @@ xgb_grid
 best <- xgb_grid[1, ]
 best
 
-# FRQ: The tuning parameter tries out 12 different combinations of depth and eta. 
+# FRQ:
+# The tuning parameter tries out 12 different combinations of depth and eta. 
 # The chosen parameters was at depth = 2, eta = 0.3 and 100 rounds of tree corrections. 
-# Deeper trees generally perform worse than shallower trees. 
+# Deeper trees generally perform worse than shallower trees.
 
 # 3.3 The Horse Race 
 test_dates <- elec$Date[year(elec$Date) == 2014]
@@ -267,19 +274,21 @@ elec_accuracy_table
 
 # 3.3a FRQ
 # The table shows that the results are similar to what we found in terms of accuracy. 
-# In this model however, boosting did better than quadratric and random forest. 
+# In this model however, boosting did better than quadratic and random forest.
 
 max(elec$Peak[year(elec$Date) <= 2013])
 elec_max = elec_fc |> filter(Actual > max(elec$Peak[year(elec$Date) <= 2013]))
 
 # 3.3b FRQ
-# Quadratic tends to do better followed by boosting then random forest. If we are tryihng to forecast
-# demand of electricity, the point forecast is optimal either on or above the actually needed 
-# amount of electricticty. Random forests are good at extrpolating what is already present but it falls 
-# short on future data where it may be different from the training set. Boosting, like random forest, fails
-# to capture future trends by sequentially using the data from the last tree and subsetting that to tdecrease 
-# the error. Quadratic here works well because it captures the overall trend of the demand as well as predicitng
-# parameters in the case that it goes beyond the training set. 
+# Quadratic tends to do better followed by boosting then random forest. 
+# If we are trying to forecast demand of electricity, the point forecast is optimal either on 
+# or above the actual demand of electricity. Random forests are good at extrapolating what is
+# already present but it falls short on future data where it may be different from the training set.
+# Boosting, like random forest, fails to capture future trends by sequentially using the data from 
+# the last tree and subsetting that to decrease the error. Quadratic here works well because it captures 
+# the overall trend of the demand as well as predicting parameters in the case that it goes beyond the training set.
+# 
+
 
 
 # 3.4 Feature Engineering: Yesterday's Temperature
@@ -303,12 +312,12 @@ for (k in seq_along(refit_dates)) {
 }
 elec_accuracy(elec_fc2)
 
-# Quadratic lagged on temperature still deos better than the boosting model. While 
-# the boosting model works with the previous tree to learn from the errors, it 
-# fails to capture the overall additional effect for demand of energy. In this example, 
-# model fit is important rather than model complexity. Trends that vary on a day to day 
-# may benefit from a more flexible model. More complex models may be generalized but they
-# are generally more ridgid and may produce larger errors. 
+# Quadratic lagged on temperature still does better than the boosting model. 
+# While the boosting model works with the previous tree to learn from the errors, it fails
+# to capture the overall additional effect for demand of energy. In this example, model fit 
+# is important rather than model complexity. Trends that vary on a day to day may benefit
+# from a more flexible model. More complex models may be generalized but they are generally
+# more rigid and may produce larger errors.
 
 # Part 4: Forecasting Recessions at short and long horizon 
 
@@ -372,10 +381,28 @@ score_fc_12 = score(rec_fc_12)|> knitr::kable(digits = 4)
 
 score_fc_3
 score_fc_12
-# FRQ 
+# 4.3a FRQ 
+# If we are referencing the AUC curve, then we generally want our values to be closer to 1. 
+# As for the 3 month forecast, the logit unemployment model is better with a Brier score of 0.0819. 
+# For the 12 month forecast, the logit term model performs better with a Brier score of 0.843.
+# 
+# Unemployment is typically a fluctuation within people, the trends have a shorter turnaround 
+# time where two recessions of persistent decline in GDP signals a recession. A 3 month lag for
+# unemployment stats is a reasonable short term indicator of downturns.
+# 
+# The 10 year treasury bond is representative of a longer economic indicator. Generally the first 
+# signs of stress within the economy can be signaled by the overall growth pattern of the treasury bonds.
+# Financing and planning ahead generally falls on the company’s short health, eventually trickling down to 
+# household effects such as unemployment.
 
-# 4.4 A closer look at the short horzion
+# 4.3b
+# Random forest generally performs worse than the logit models. Random forests depends on a 
+# persistent and large sample of data sets to perform classification, in this case recession or not. 
+# In this sample set, we are given only 6 occurrences of an actual recession to classify. Logit models
+# perform better as they apply, calculate the probability given the data at event, and are able to classify 
+# recession given an information set instead of having to train and learn from the data independently.
 
+# 4.4 A closer look at the short horizon
 # 4.4a
 
 recession_plot = rec_fc_3 |>
@@ -388,35 +415,40 @@ recession_plot = rec_fc_3 |>
 
 recession_plot
 
-# FRQ: 
-# The probability of a recession is increases when we are already 
-# in a recession. A policy maker can see the increase in probability 
-# and take the first step of reducing panic or take preventative measures 
-# to ensure it doesn't completely spiral. The probability rising is a time period
-# that is captured going into a recsssion. This can signal more defensive positioning 
-# from the Feds or for consumers to stock up.
-
+# FRQ:
+# The probability of a recession increases when we are already in a recession. A policy maker 
+# can see the increase in probability and take the first step of reducing panic or take preventative
+# measures to ensure it doesn’t completely spiral. The probability rising is a time period that is captured
+# going into a recession. This can signal more defensive positioning from the Feds or for consumers to stock up.
+#
 # 4.4b ROC curve 
 
 roc_3 <- roc(rec_fc_3$y, rec_fc_3$logit_unemp, quiet = TRUE)
 plot(roc_3, legacy.axes = TRUE)
 
-rec_fc_3 |>
+rec_fc = rec_fc_3 |>
   mutate(bin = cut(logit_unemp, c(0, 0.1, 0.2, 0.4, 1))) |>
   group_by(bin) |>
   summarise(months = n(),
             avg_forecast = mean(logit_unemp),
             share_recession = mean(y))
 # FRQ
-# Are the forecasts well calibrated? In which groups are the forecasts too high,
-# and in which are they too low?
-  
+# For the 3 months horizon forecast of recession probability, the group that is calibrated at 
+# (0.4,1] has overforcasted by almost 20% probability. The group that underforecasted was 90.2, 0.4]
+# where it under predicted by 16.9% probability of having a recession. The forecasts are not well
+# calibrated as a group however some interval between 0.1 and 0.4  may help.
 
 # 4.4c 
 rec_fc_3 |>
   summarise(TPR = mean(logit_unemp[y == 1] > 0.25),
             FPR = mean(logit_unemp[y == 0] > 0.25))
 # FRQ
-# Explain in words what each number means for the manufacturer. 
-# If a missed recession is much more costly for the manufacturer than a 
-# false alarm, should it raise or lower the 25% threshold? Why?
+# The true positive rate tells us that of all the recessions that did occur, we correctly identified 
+# 49% of the occurrences. The false positive rate tells us that among all the times that a recession 
+# did not occur, we falsely identified 5.82% of the occurrences as a recession.
+# 
+# If a missed recession is more costly, then we should lower the threshold by 25%. This lowers the 
+# threshold at which we say a recession will occur and capture more True indicators and lower the false
+# negative rates, while accepting higher false positive rates.
+
+
