@@ -451,4 +451,15 @@ rec_fc_3 |>
 # threshold at which we say a recession will occur and capture more True indicators and lower the false
 # negative rates, while accepting higher false positive rates.
 
-
+# Reflection:
+#   
+# Looking at the unemployment forecast, when we have several variables, lasso regressions are generally beneficial
+# in reducing the number of parameters as well as the interpretability benefit. When we forecasted electricity demand,
+# a simple quadratic model reported better results than complex models like boosting or random forest. Because Electricity 
+# demand is a high frequency series, a more generalizable model does better than a highly flexible model. 
+# 
+# When we forecasted recessions, logit models did better than random forest models. Logit in this case utilized probability 
+# data on a log regression based on different data with very infrequent occurrences to train on, which is ineffective for random forests. 
+# 
+# Each method of machine learning requires a specific threshold for a successful forecast. Considerations for choosing 
+# Simple vs complex models require consideration of how much data you have and how interpretable you want the inference to be.
