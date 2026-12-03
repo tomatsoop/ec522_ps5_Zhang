@@ -203,7 +203,8 @@ elec = vic_elec |>
          TempLag1 = lag(Temp, 1)) |> 
   filter(!is.na(Lag7)) |> as_tibble()
 
-temp_peak = ggplot(elec, aes(x = Temp, y = Peak)) + geom_point()
+temp_peak = ggplot(elec, aes(x = Temp, y = Peak)) + geom_point() + 
+  labs(title = "Peak Electricity Demand vs Temperature", x = "Temperature (C)", y = "Peak Electricity Demand (MW)") + theme_minimal()
 
 # 3.1b FRQ:
 # Plotting temperature on peak electricity use, we see higher density when temperature is colder
@@ -287,7 +288,7 @@ elec_max = elec_fc |> filter(Actual > max(elec$Peak[year(elec$Date) <= 2013]))
 # Boosting, like random forest, fails to capture future trends by sequentially using the data from 
 # the last tree and subsetting that to decrease the error. Quadratic here works well because it captures 
 # the overall trend of the demand as well as predicting parameters in the case that it goes beyond the training set.
-# 
+
 
 
 
@@ -416,11 +417,15 @@ recession_plot = rec_fc_3 |>
 recession_plot
 
 # FRQ:
-# The probability of a recession increases when we are already in a recession. A policy maker 
-# can see the increase in probability and take the first step of reducing panic or take preventative
-# measures to ensure it doesn’t completely spiral. The probability rising is a time period that is captured
-# going into a recession. This can signal more defensive positioning from the Feds or for consumers to stock up.
-#
+# The logit model gives us the probability of a recession 3 months ahead of time. When
+# we are approaching the probability recession, the logit model forecasts reducing of 
+# probability of a recession.  What this tells us is that, recessions given a 3 month 
+# ahead, may be inevitable.vA policy maker can see the increase in probability and take
+# the first step of reducing panic or take preventative measures to ensure it doesn't 
+# completely spiral. This can signal more defensive positioning from the Feds or for 
+# consumers to stock up.
+
+
 # 4.4b ROC curve 
 
 roc_3 <- roc(rec_fc_3$y, rec_fc_3$logit_unemp, quiet = TRUE)

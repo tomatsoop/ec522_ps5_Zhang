@@ -61,7 +61,13 @@ Within the top 5 variables, the percentage changes are negative which tracks wit
 unrate_table
 ```
 
-In this horse race we get 360 forecasts produced. The Lasso model performs the best in the RMSE and MAE compared to AR(1) and Ridge.
+```{r}
+
+((0.1358 - 0.1525)/0.1525) * 100
+
+```
+
+In this horse race we get 360 forecasts produced. The Lasso model performs the best in the RMSE and MAE compared to AR(1) and Ridge. The model reduces RMSE by 10.95%.
 
 ##### 2.4a Testing Diebold-Mariano
 
@@ -119,7 +125,7 @@ elec_accuracy_table
 
 ##### 3.3 FRQ:
 
-The table shows that the results are similar to what we found in terms of accuracy. In this model however, boosting did better than quadratic and random forest.
+The table shows that the results (sorted by RMSE) are similar to what we found in terms of accuracy. In this model however, boosting did better than quadratic and random forest. Seasonal walks and linear regressions are simple models serving as our bench marks. In this case, we see that boosting outperformed forest and quadratic.
 
 ##### 3.3b FRQ
 
@@ -149,7 +155,7 @@ score_fc_3
 score_fc_12
 ```
 
-**4.3a.**
+##### 4.3a FRQ
 
 If we are referencing the AUC curve, then we generally want our values to be closer to 1. As for the 3 month forecast, the logit unemployment model is better with a Brier score of 0.0819. For the 12 month forecast, the logit term model performs better with a Brier score of 0.843.
 
@@ -167,7 +173,9 @@ Random forest generally performs worse than the logit models. Random forests dep
 recession_plot
 ```
 
-FRQ: The probability of a recession increases when we are already in a recession. A policy maker can see the increase in probability and take the first step of reducing panic or take preventative measures to ensure it doesn't completely spiral. The probability rising is a time period that is captured going into a recession. This can signal more defensive positioning from the Feds or for consumers to stock up.
+FRQ:
+
+The logit model gives us the probability of a recession 3 months ahead of time. When we are approaching the probability recession, the logit model forecasts reducing of probability of a recession. What this tells us is that, recessions given a 3 month ahead, may be inevitable.vA policy maker can see the increase in probability and take the first step of reducing panic or take preventative measures to ensure it doesn't completely spiral. This can signal more defensive positioning from the Feds or for consumers to stock up.
 
 ##### 4.4b ROC curve
 
@@ -175,7 +183,7 @@ FRQ: The probability of a recession increases when we are already in a recession
 rec_fc
 ```
 
- For the 3 months horizon forecast of recession probability, the group that is calibrated at (0.4,1\] has overforcasted by almost 20% probability. The group that underforecasted was 90.2, 0.4\] where it under predicted by 16.9% probability of having a recession. The forecasts are not well calibrated as a group however some interval between 0.1 and 0.4  may help.
+For the 3 months horizon forecast of recession probability, the group that is calibrated at (0.4,1\] has overforcasted by almost 20% probability. The group that underforecasted was 90.2, 0.4\] where it under predicted by 16.9% probability of having a recession. The forecasts are not well calibrated as a group however some interval between 0.1 and 0.4  may help.
 
 ##### 4.4c
 

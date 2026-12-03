@@ -217,12 +217,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 </div>
-<p>In this horse race we get 360 forecasts produced. The Lasso model performs the best in the RMSE and MAE compared to AR(1) and Ridge.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>((<span class="fl">0.1358</span> <span class="sc">-</span> <span class="fl">0.1525</span>)<span class="sc">/</span><span class="fl">0.1525</span>) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -10.95082</code></pre>
+</div>
+</div>
+<p>In this horse race we get 360 forecasts produced. The Lasso model performs the best in the RMSE and MAE compared to AR(1) and Ridge. The model reduces RMSE by 10.95%.</p>
 </section>
 <section id="a-testing-diebold-mariano" class="level5">
 <h5 class="anchored" data-anchor-id="a-testing-diebold-mariano">2.4a Testing Diebold-Mariano</h5>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>forecast<span class="sc">::</span><span class="fu">dm.test</span>(e_ar, e_lasso, <span class="at">h =</span> <span class="dv">1</span>, <span class="at">power =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>forecast<span class="sc">::</span><span class="fu">dm.test</span>(e_ar, e_lasso, <span class="at">h =</span> <span class="dv">1</span>, <span class="at">power =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Diebold-Mariano Test
@@ -238,11 +244,11 @@ alternative hypothesis: two.sided</code></pre>
 <section id="section-1" class="level5">
 <h5 class="anchored" data-anchor-id="section-1">2.4</h5>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>lasso_graph</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>lasso_graph</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="ps5_writeup_Zhang_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="ps5_writeup_Zhang_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -252,7 +258,7 @@ alternative hypothesis: two.sided</code></pre>
 <section id="sparse-vs-dense-housing-starts" class="level5">
 <h5 class="anchored" data-anchor-id="sparse-vs-dense-housing-starts">2.5 Sparse vs Dense: Housing starts</h5>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="fu">penalized_race</span>(<span class="st">"UNRATE"</span>), <span class="fu">penalized_race</span>(<span class="st">"HOUST"</span>))  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="fu">penalized_race</span>(<span class="st">"UNRATE"</span>), <span class="fu">penalized_race</span>(<span class="st">"HOUST"</span>))  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>$target
 [1] "UNRATE"
@@ -285,11 +291,11 @@ $RMSE_lasso
 <section id="part-3-trees-forests-and-boosting-peak-electricity-demand" class="level4">
 <h4 class="anchored" data-anchor-id="part-3-trees-forests-and-boosting-peak-electricity-demand">Part 3: Trees, Forests, and Boosting: Peak Electricity Demand</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>temp_peak</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>temp_peak</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="ps5_writeup_Zhang_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="ps5_writeup_Zhang_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -301,7 +307,7 @@ $RMSE_lasso
 <section id="tune-boosting-on-validation-sample" class="level5">
 <h5 class="anchored" data-anchor-id="tune-boosting-on-validation-sample">3.2 Tune Boosting on Validation Sample</h5>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>xgb_grid</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>xgb_grid</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 12 × 4
    depth   eta rounds val_rmse
@@ -321,7 +327,7 @@ $RMSE_lasso
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>best</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>best</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
   depth   eta rounds val_rmse
@@ -337,7 +343,7 @@ $RMSE_lasso
 <section id="the-horse-race" class="level5">
 <h5 class="anchored" data-anchor-id="the-horse-race">3.3 The Horse Race</h5>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>elec_accuracy_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>elec_accuracy_table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -380,12 +386,12 @@ $RMSE_lasso
 </section>
 <section id="frq-3" class="level5">
 <h5 class="anchored" data-anchor-id="frq-3">3.3 FRQ:</h5>
-<p>The table shows that the results are similar to what we found in terms of accuracy. In this model however, boosting did better than quadratic and random forest.</p>
+<p>The table shows that the results (sorted by RMSE) are similar to what we found in terms of accuracy. In this model however, boosting did better than quadratic and random forest. Seasonal walks and linear regressions are simple models serving as our bench marks. In this case, we see that boosting outperformed forest and quadratic.</p>
 </section>
 <section id="b-frq-2" class="level5">
 <h5 class="anchored" data-anchor-id="b-frq-2">3.3b FRQ</h5>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>elec_max</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>elec_max</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 7
   Date       Actual   srw linear quadratic forest boosting
@@ -403,7 +409,7 @@ $RMSE_lasso
 <section id="feature-engineering-yesterdays-temperature" class="level4">
 <h4 class="anchored" data-anchor-id="feature-engineering-yesterdays-temperature">3.4 Feature Engineering: Yesterday’s Temperature</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">elec_accuracy</span>(elec_fc2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">elec_accuracy</span>(elec_fc2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 3
   Model              RMSE   MAE
@@ -420,7 +426,7 @@ $RMSE_lasso
 <section id="brier-scores-and-auc" class="level4">
 <h4 class="anchored" data-anchor-id="brier-scores-and-auc">4.3 Brier Scores and AUC</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>score_fc_3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>score_fc_3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -461,7 +467,7 @@ $RMSE_lasso
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>score_fc_12</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>score_fc_12</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -501,10 +507,12 @@ $RMSE_lasso
 </table>
 </div>
 </div>
-<p><strong>4.3a.</strong></p>
+<section id="a-frq-1" class="level5">
+<h5 class="anchored" data-anchor-id="a-frq-1">4.3a FRQ</h5>
 <p>If we are referencing the AUC curve, then we generally want our values to be closer to 1. As for the 3 month forecast, the logit unemployment model is better with a Brier score of 0.0819. For the 12 month forecast, the logit term model performs better with a Brier score of 0.843.</p>
 <p>Unemployment is typically a fluctuation within people, the trends have a shorter turnaround time where two recessions of persistent decline in GDP signals a recession. A 3 month lag for unemployment stats is a reasonable short term indicator of downturns.</p>
 <p>The 10 year treasury bond is representative of a longer economic indicator. Generally the first signs of stress within the economy can be signaled by the overall growth pattern of the treasury bonds. Financing and planning ahead generally falls on the company’s short health, eventually trickling down to household effects such as unemployment.</p>
+</section>
 <section id="b-frq-3" class="level5">
 <h5 class="anchored" data-anchor-id="b-frq-3">4.3b FRQ</h5>
 <p>Random forest generally performs worse than the logit models. Random forests depends on a persistent and large sample of data sets to perform classification, in this case recession or not. In this sample set, we are given only 6 occurrences of an actual recession to classify. Logit models perform better as they apply, calculate the probability given the data at event, and are able to classify recession given an information set instead of having to train and learn from the data independently.</p>
@@ -512,21 +520,22 @@ $RMSE_lasso
 <section id="a-closer-look-at-the-short-horizon" class="level5">
 <h5 class="anchored" data-anchor-id="a-closer-look-at-the-short-horizon">4.4 A closer look at the short horizon</h5>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>recession_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>recession_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="ps5_writeup_Zhang_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="ps5_writeup_Zhang_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>FRQ: The probability of a recession increases when we are already in a recession. A policy maker can see the increase in probability and take the first step of reducing panic or take preventative measures to ensure it doesn’t completely spiral. The probability rising is a time period that is captured going into a recession. This can signal more defensive positioning from the Feds or for consumers to stock up.</p>
+<p>FRQ:</p>
+<p>The logit model gives us the probability of a recession 3 months ahead of time. When we are approaching the probability recession, the logit model forecasts reducing of probability of a recession. What this tells us is that, recessions given a 3 month ahead, may be inevitable.vA policy maker can see the increase in probability and take the first step of reducing panic or take preventative measures to ensure it doesn’t completely spiral. This can signal more defensive positioning from the Feds or for consumers to stock up.</p>
 </section>
 <section id="b-roc-curve" class="level5">
 <h5 class="anchored" data-anchor-id="b-roc-curve">4.4b ROC curve</h5>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>rec_fc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>rec_fc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 4
   bin       months avg_forecast share_recession
@@ -537,7 +546,7 @@ $RMSE_lasso
 4 (0.4,1]       24       0.609          0.417  </code></pre>
 </div>
 </div>
-<p>&nbsp;For the 3 months horizon forecast of recession probability, the group that is calibrated at (0.4,1] has overforcasted by almost 20% probability. The group that underforecasted was 90.2, 0.4] where it under predicted by 16.9% probability of having a recession. The forecasts are not well calibrated as a group however some interval between 0.1 and 0.4&nbsp; may help.</p>
+<p>For the 3 months horizon forecast of recession probability, the group that is calibrated at (0.4,1] has overforcasted by almost 20% probability. The group that underforecasted was 90.2, 0.4] where it under predicted by 16.9% probability of having a recession. The forecasts are not well calibrated as a group however some interval between 0.1 and 0.4&nbsp; may help.</p>
 </section>
 <section id="c" class="level5">
 <h5 class="anchored" data-anchor-id="c">4.4c</h5>
